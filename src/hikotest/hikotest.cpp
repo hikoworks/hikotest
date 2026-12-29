@@ -291,6 +291,7 @@ void test_case::result_type::junit_xml(FILE* out) const noexcept
             time_stamp);
 
         if (not error_message.empty()) {
+            std::println(out, ">");
             std::print(out, "      <failure message=\"{}\" type=\"\">", xml_escape(error_message, '"'));
             std::println(out, "<![CDATA[{}]]></failure>", xml_escape(error_message));
             std::println(out, "    </testcase>");
